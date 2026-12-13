@@ -21,6 +21,10 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+// Emberfall Relics: a roguelike deckbuilder. Climb 8 floors of branching rooms,
+// draft cards and relics, read enemy intents, and face the Pyre Warden.
+const ENTRY_TITLE = 'Emberfall Relics';
+console.log(`Handing in ${ENTRY_TITLE}`);
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
