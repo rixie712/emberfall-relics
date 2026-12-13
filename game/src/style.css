@@ -1,0 +1,78 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,'Times New Roman',serif;background:#120a08;color:#f3e2c7;min-height:100vh;overflow-x:hidden}
+#app{min-height:100vh;background:
+ radial-gradient(900px 500px at 50% -10%,#5a2410 0%,transparent 60%),
+ radial-gradient(700px 420px at 85% 110%,#3d1508 0%,transparent 55%),
+ linear-gradient(180deg,#1d0f0a,#120a08 70%)}
+.hud{display:flex;gap:10px;align-items:center;padding:8px 16px;flex-wrap:nowrap;background:rgba(0,0,0,.55);border-bottom:2px solid #8a4b1d;flex-wrap:wrap}
+.hud .title{font-size:21px;white-space:nowrap;letter-spacing:2px;color:#ffb347;text-shadow:0 0 14px #ff7b1c88}
+.pill{background:#2a160c;border:1px solid #a05a24;border-radius:999px;padding:5px 11px;font-size:16px;white-space:nowrap;font-weight:bold}
+.pill.hp{color:#ff8f7a}.pill.gold{color:#ffd76a}.pill.floor{color:#9fd8ff}
+.hpbar{width:120px;flex:none;height:16px;background:#3a1410;border:1px solid #a05a24;border-radius:8px;overflow:hidden}
+.hpbar>div{height:100%;background:linear-gradient(90deg,#c62f1d,#ff7b4d);transition:width .3s}
+.hud button,.btn{background:linear-gradient(180deg,#8a4b1d,#5f2f10);color:#ffe9c4;border:1px solid #d98a3d;border-radius:10px;
+ padding:7px 13px;font-size:15px;white-space:nowrap;font-family:inherit;cursor:pointer;font-weight:bold}
+.hud button:hover,.btn:hover{filter:brightness(1.25)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.stage{max-width:1240px;margin:0 auto;padding:10px 20px 16px}
+h1.big{font-size:64px;text-align:center;color:#ffb347;text-shadow:0 0 30px #ff7b1caa;letter-spacing:4px;margin:34px 0 6px}
+.sub{text-align:center;font-size:21px;color:#e8c99a;margin-bottom:22px}
+.center{text-align:center}
+.enemy-row{display:flex;gap:26px;justify-content:center;align-items:flex-end;min-height:248px;padding:4px 0 2px}
+.enemy{text-align:center;cursor:pointer;transition:transform .15s}
+.enemy.target .body{outline:3px solid #ffd76a;outline-offset:4px}
+.enemy.dead{opacity:.25;filter:grayscale(1)}
+.enemy .body{width:150px;height:158px;margin:0 auto;border-radius:46% 46% 18px 18px;position:relative;
+ display:flex;align-items:center;justify-content:center;font-size:72px;
+ background:radial-gradient(circle at 50% 30%,#6e3418,#2a1208 75%);border:2px solid #a05a24;box-shadow:0 14px 34px #000c}
+.enemy.boss .body{width:205px;height:215px;font-size:104px;background:radial-gradient(circle at 50% 28%,#8a2a12,#300d05 78%)}
+.enemy .name{font-size:21px;font-weight:bold;margin-top:8px;color:#ffd9a0}
+.intent{display:inline-block;background:#4a0f0f;border:2px solid #ff5a3c;color:#ffb3a0;border-radius:999px;
+ padding:5px 16px;font-size:19px;font-weight:bold;margin-bottom:8px}
+.intent.calm{background:#12301c;border-color:#3fae62;color:#a9e8bc}
+.ebar{width:180px;height:18px;background:#2a0d0d;border:1px solid #a05a24;border-radius:9px;margin:6px auto;overflow:hidden;position:relative}
+.ebar>div{height:100%;background:linear-gradient(90deg,#8f1d12,#e04a2a)}
+.ebar span{position:absolute;inset:0;font-size:13px;font-weight:bold;color:#fff;text-shadow:0 1px 2px #000}
+.status{font-size:16px;color:#cfe3ff;min-height:20px}
+.player-row{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:8px 0}
+.energy{font-size:26px;font-weight:bold;color:#ffe27a;background:#33240a;border:2px solid #d9a83d;border-radius:50%;
+ width:76px;height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.energy small{font-size:12px;letter-spacing:1px}
+.piles{display:flex;gap:12px;font-size:17px}
+.pile{background:#241209;border:1px solid #a05a24;border-radius:10px;padding:10px 14px;text-align:center}
+.pile b{font-size:24px;display:block}
+.hand{display:flex;gap:12px;justify-content:center;align-items:flex-end;min-height:204px;padding-top:12px;flex-wrap:wrap}
+.card{width:152px;height:202px;border-radius:14px;padding:10px;position:relative;cursor:pointer;color:#2a1608;
+ background:linear-gradient(180deg,#f7e3ba,#e3c184);border:3px solid #8a5a24;box-shadow:0 10px 22px #000a;
+ transition:transform .13s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-16px) scale(1.05)}
+.card.unplayable{filter:grayscale(.7) brightness(.75)}
+.card .cost{position:absolute;top:-12px;left:-12px;width:42px;height:42px;border-radius:50%;background:#1d4e89;color:#fff;
+ font-size:24px;font-weight:bold;display:flex;align-items:center;justify-content:center;border:2px solid #cfe3ff}
+.card .cname{font-size:17px;font-weight:bold;text-align:center;min-height:40px;padding-left:14px}
+.card .art{font-size:42px;text-align:center;background:radial-gradient(circle,#fff3d6,#d9a85e);border-radius:10px;padding:8px 0;margin:4px 0}
+.card .ctype{text-align:center;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#7a4a18}
+.card .ctext{text-align:center;font-size:15px;margin-top:5px;line-height:1.3}
+.card.attack{border-color:#b23a1e}.card.skill{border-color:#2a6e4e}.card.power{border-color:#6e2a8a}
+.card.rare{background:linear-gradient(180deg,#ffe9a8,#e8b84d)}
+.mapwrap{display:flex;flex-direction:column-reverse;gap:8px;align-items:center;padding:8px 0}
+.maprow{display:flex;gap:80px;justify-content:center;min-height:56px}
+.node{width:100px;text-align:center;padding:5px 4px;border-radius:14px;background:#241209;border:2px solid #6e3f16;color:#c9a876}
+.node .ic{font-size:26px;display:block}
+.node .lb{font-size:14px;font-weight:bold;letter-spacing:1px}
+.node.reachable{border-color:#ffd76a;color:#ffe9c4;cursor:pointer;box-shadow:0 0 18px #ff9a2a66;animation:pulse 1.4s infinite}
+.node.reachable:hover{transform:scale(1.08)}
+.node.visited{opacity:.45;border-color:#3fae62}
+.node.boss{border-color:#ff5a3c;color:#ffb3a0;width:150px}
+@keyframes pulse{0%,100%{box-shadow:0 0 8px #ff9a2a44}50%{box-shadow:0 0 22px #ff9a2a99}}
+.panel{background:rgba(36,18,9,.92);border:2px solid #a05a24;border-radius:18px;padding:26px;max-width:860px;margin:20px auto;text-align:center}
+.panel h2{font-size:38px;color:#ffb347;margin-bottom:10px}
+.panel p{font-size:19px;line-height:1.5;margin-bottom:14px}
+.choices{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.log{display:none;background:rgba(0,0,0,.45);border:1px solid #6e3f16;border-radius:12px;padding:10px 16px;font-size:16px;
+ max-height:96px;overflow:auto;margin-top:12px;color:#e8c99a}
+.float{position:fixed;font-size:34px;font-weight:bold;color:#ffd76a;text-shadow:0 2px 6px #000;pointer-events:none;
+ animation:floatup 1s forwards;z-index:9}
+@keyframes floatup{to{transform:translateY(-70px);opacity:0}}
+.relics{font-size:15px;color:#ffe9c4}
+kbd{background:#000;border:1px solid #a05a24;border-radius:5px;padding:1px 7px;font-size:14px}
